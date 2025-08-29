@@ -2,11 +2,11 @@ import React, { useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import axios from "axios";
 import { ToastContainer, toast } from "react-toastify";
-import { useAuth } from "../context/AuthContext";
+import "react-toastify/dist/ReactToastify.css";
+import "./auth.css";
 
 const Login = () => {
   const navigate = useNavigate();
-  const { login } = useAuth();
   const [inputValue, setInputValue] = useState({
     email: "",
     password: "",
@@ -44,7 +44,7 @@ const Login = () => {
       if (success) {
         handleSuccess(message);
         setTimeout(() => {
-          navigate("/dashboard");
+          navigate("/");
         }, 1000);
       } else {
         handleError(message);
@@ -61,7 +61,7 @@ const Login = () => {
 
   return (
     <div className="form_container">
-      <h2>Login Account</h2>
+      <h2>Welcome Back</h2>
       <form onSubmit={handleSubmit}>
         <div>
           <label htmlFor="email">Email</label>
@@ -85,7 +85,7 @@ const Login = () => {
         </div>
         <button type="submit">Submit</button>
         <span>
-          Don't have an account? <Link to={"/signup"}>Create a new account</Link>
+          Already have an account? <Link to={"/signup"}>Signup</Link>
         </span>
       </form>
       <ToastContainer />

@@ -31,7 +31,7 @@ mongoose
 
 app.use(
   cors({
-    origin: ["http://localhost:3000/signup", "http://localhost:3000/login"],
+    origin: ["http://localhost:3000"],
     methods: ["GET", "POST", "PUT", "DELETE"],
     credentials: true,
   })

@@ -2,11 +2,11 @@ import React, { useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import axios from "axios";
 import { ToastContainer, toast } from "react-toastify";
-import { useAuth } from "../context/AuthContext";
+import "react-toastify/dist/ReactToastify.css";
+import "./auth.css";
 
 const Signup = () => {
   const navigate = useNavigate();
-  const { login } = useAuth();
   const [inputValue, setInputValue] = useState({
     email: "",
     password: "",
@@ -44,7 +44,7 @@ const Signup = () => {
       if (success) {
         handleSuccess(message);
         setTimeout(() => {
-          navigate("/dashboard");
+          navigate("/");
         }, 1000);
       } else {
         handleError(message);
@@ -62,7 +62,7 @@ const Signup = () => {
 
   return (
     <div className="form_container">
-      <h2>Create Your Trading Account</h2>
+      <h2>Create Your Account</h2>
       <form onSubmit={handleSubmit}>
         <div>
           <label htmlFor="email">Email</label>
